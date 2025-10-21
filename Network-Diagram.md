@@ -1,3 +1,16 @@
+## Naming Convention
+
+All devices are named under the format `lllldddd`
+- `l` : lowercase letter (a-z)
+- `d` : digit (0-9)
+
+- First three letters : **Device role** (e.g. `hypervisor -> hyp`, `firewall node -> fwn`)
+- Fourth letter : **Infrastructure section** (e.g. `student -> s`, `underlying infrastructure -> u`)
+- First two numbers : **Group ID** (11 in our case)
+- Last two numbers : **Serial ID** (incremental identifier, starting from 01 and up)
+
+> For example, the machine named `hyps1102` refers to student group 11's second hypervisor.
+
 ## IP Addressing
 
 - Firewall :
