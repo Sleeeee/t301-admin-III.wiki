@@ -45,5 +45,13 @@ We will first configure the pfSense firewall. To prepare for that, we first need
 <img width="471" height="76" alt="20251021_10h35m08s_grim" src="https://github.com/user-attachments/assets/77a9ba7c-f756-4e0a-99e5-a1cb6ec5a9f2" />
 </p>
 
+Below is the IP addressing we will be using to configure the firewall : 
+- Gateway / DNS server : 172.31.90.254
+- WAN (`stuWan`) : 172.31.90.11
+- LAN (`stuMgm`) : 172.31.80.211
+- OPT2 (`stuVmNet`) : 10.11.0.254
 
+The WAN interface will be obviously used to reach the outside. The LAN interface resides in our management subnet, and the OPT2 interface will act as a default gateway for the VMs we will be virtualizing inside Proxmox, therefore it is placed in the `stuVmNet` network.
+
+In order to install pfSense, we can click on the console tab and follow the installation process. 
 </details>
