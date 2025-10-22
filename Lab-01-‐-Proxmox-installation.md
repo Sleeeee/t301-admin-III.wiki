@@ -1,10 +1,18 @@
-## Prerequisites
+## Introduction
 <details>
 <summary>Click to open</summary>
 
 The infrastructure we will start off from is already virtualized inside Proxmox, which means we will first have to understand what it implies before installing Proxmox on our dedicated (virtualized) hypervisor. Here is the infrastructure that has been initialized before this lab : 
 
-<img width="921" height="701" alt="lab01" src="https://github.com/user-attachments/assets/bc23a980-7bca-4b16-8e24-0a246b378da7" />
+<p align="center">
+<img width="991" height="771" alt="lab00" src="https://github.com/user-attachments/assets/48fc8245-b6d9-4f15-9b26-0b2a4840d114" />
+</p>
+
+By the end of this lab, we will have installed and configured pfSense on the firewall node `fwns1101`, installed and configure the first hypervisor `hyps1101` and started a VM inside it : 
+
+<p align="center">
+<img width="991" height="771" alt="lab01" src="https://github.com/user-attachments/assets/499ebc18-e2a7-4017-8fab-d355753b617f" />
+</p>
 </details>
 
 ## Access the Jump Server
