@@ -109,7 +109,18 @@ From there, we can enter the console session for `hyps1101`, and start installin
 <img width="1161" height="633" alt="20251022_11h02m30s_grim" src="https://github.com/user-attachments/assets/79f3fe25-33ef-4773-b179-c8fa337fdc00" />
 </p>
 
-Once installed, Proxmox will expose a web page on its network interface (which is on the `stuMgm` LAN) on **port 8006** by default. This means that from the jump server, we can access the web interface with the URL `https://172.31.80.11:8006`
+Once the type 1 hypervisor environment is installed, it should logically be able to reach `fwns1101`'s management IP. We can thus access `hyp1101`'s shell and assert its connectivity with the firewall : 
+
+```
+root@hyps1101:~# ping 172.31.80.211
+PING 172.31.80.211 (172.31.80.211) 56(84) bytes of data.
+64 bytes from 172.31.80.211: icmp_seq=1 ttl=64 time=0.532 ms
+64 bytes from 172.31.80.211: icmp_seq=2 ttl=64 time=0.314 ms
+64 bytes from 172.31.80.211: icmp_seq=3 ttl=64 time=0.286 ms
+64 bytes from 172.31.80.211: icmp_seq=4 ttl=64 time=0.520 ms
+```
+
+By default, Proxmox will expose a web page on its network interface (which is on the `stuMgm` LAN) on **port 8006**. This means that from the jump server, we can access the web interface with the URL `https://172.31.80.11:8006`
 
 > Of course we remember that so far, the only available entry point to the management network is through the jump server. To remove this extra step, we will later set up a VPN tunnel to access the `stuMgm` subnet from our own devices.
 
