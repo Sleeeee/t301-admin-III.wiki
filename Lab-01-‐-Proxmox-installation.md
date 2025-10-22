@@ -1,3 +1,6 @@
+Authors : CARMO SILVEIRINHA Tiago - HERTMANS Mathéo - STAS Justin
+Date : 22/10/2025
+
 ## Introduction
 <details>
 <summary>Click to open</summary>
@@ -35,7 +38,7 @@ We can now use that gateway to the `stuMgm` LAN. We can then update our password
 
 > The jump server is only available from the EPHEC network. This means that we will need to be inside EPHEC (or use the VDI service) to join any machine inside the management subnet (that is not accessible from the outside of course).
 
-From the jump server, we can reach the hypervisor's management web page at `https://hyp-01.lab.ephec-ti.be` and authenticate using the same credentials.
+From the jump server, we can reach the hypervisor's management web page at `https://hyp-01.lab.ephec-ti.be` and authenticate using the same credentials and selecting the `Proxmox VE authentication server` method.
 </details>
 
 ## Firewall
@@ -65,7 +68,11 @@ Below is the IP addressing we will be using to configure the firewall :
 
 The WAN interface will be obviously used to reach the outside. The LAN interface resides in our management subnet, and the OPT2 interface will act as a default gateway for the VMs we will be virtualizing inside Proxmox, therefore it is placed in the `stuVmNet` network.
 
-> In order to install pfSense, we can click on the console tab and follow the installation process. Throughout the whole process, **any DHCP-related configuration option is to be disabled** ! IPv6 is none of our concern either.
+> In order to install pfSense, we can click on the console tab and follow the installation process. Throughout the whole process, **any DHCP-related configuration option is to be disabled** ! IPv6 is none of our concern either. When prompted to revert to HTTP, decline.
+
+> We only need the WAN interface to be configured during the installation process. The other two interfaces can be configured afterwards in the shell by choosing option 2 `Set interface(s) IP address`.
+
+Once the install is complete, and the interfaces are properly configured, the firewall now exposes a web page that we can access from the jump server using its `stuMgm` IP address, 172.31.80.211. The base credentials are `admin` for the username, and `pfsense` for the password.
 
 ### Configuration
 
