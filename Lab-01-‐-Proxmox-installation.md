@@ -25,6 +25,8 @@ We can use our dedicated `stu11` user with the default password `Test1234!` on p
 
 We can now use that gateway to the `stuMgm` LAN. We can then update our password to something more secure and private.
 
+> The jump server is only available from the EPHEC network. This means that we will need to be inside EPHEC (or use the VDI service) to join any machine inside the management subnet (that is not accessible from the outside of course).
+
 From the jump server, we can reach the hypervisor's management web page at `https://hyp-01.lab.ephec-ti.be` and authenticate using the same credentials.
 </details>
 
@@ -39,6 +41,8 @@ From `hyp-01`'s interface, we can see that the machines have already been create
 <img width="237" height="88" alt="20251021_10h36m23s_grim" src="https://github.com/user-attachments/assets/2de3f07f-7d42-4eab-89ac-b54d6fca6a6d" />
 </p>
 
+### Installation
+
 We will first configure the pfSense firewall. To prepare for that, we first need to fetch the MAC addresses and the subnets they are linked to : 
 
 <p align="center">
@@ -47,11 +51,51 @@ We will first configure the pfSense firewall. To prepare for that, we first need
 
 Below is the IP addressing we will be using to configure the firewall : 
 - Gateway / DNS server : 172.31.90.254
-- WAN (`stuWan`) : 172.31.90.11
-- LAN (`stuMgm`) : 172.31.80.211
-- OPT2 (`stuVmNet`) : 10.11.0.254
+- WAN (`stuWan`) : 172.31.90.11 - bc:24:11:02:96:8a
+- LAN (`stuMgm`) : 172.31.80.211 - bc:24:11:46:a3:86
+- OPT2 (`stuVmNet`) : 10.11.0.254 - bc:24:11:98:19:c3
 
 The WAN interface will be obviously used to reach the outside. The LAN interface resides in our management subnet, and the OPT2 interface will act as a default gateway for the VMs we will be virtualizing inside Proxmox, therefore it is placed in the `stuVmNet` network.
 
-In order to install pfSense, we can click on the console tab and follow the installation process. 
+> In order to install pfSense, we can click on the console tab and follow the installation process. Throughout the whole process, **any DHCP-related configuration option is to be disabled** ! IPv6 is none of our concern either.
+
+### Configuration
+
+</details>
+
+## Proxmox
+
+<details>
+<summary>Click to open</summary>
+
+### Installation
+
+Now that our firewall is ready, we can install the Proxmox Virtual Environment to our first hypervisor machine `hyps1101`. This will create a further layer of virtualization in which we will be able to run Virtual Machines. We can take note of the hardware addresses to make the interface configuration easier : 
+
+<p align="center">
+<img width="508" height="100" alt="20251022_10h39m59s_grim" src="https://github.com/user-attachments/assets/2ac57fc5-f806-46bf-92e0-bf1553e91d60" />
+</p>
+
+We can also pinpoint the drive that will be used for the installation : 
+<p align="center">
+<img width="495" height="21" alt="20251022_11h06m52s_grim" src="https://github.com/user-attachments/assets/50ec3656-4f95-4c1b-bc70-a37dceb55df2" />
+</p>
+
+The addressing we will be using is as written below : 
+- Gateway / DNS server : 172.31.80.254
+- FQDN : `hyps1101.lab.ephec-ti.be`
+- IP (`stuMgm`) : 172.31.80.11
+
+> The only IP address we are assigning is the one linked to the `stuMgm` subnet. This is the only entry point to reach the hypervisor itself, which makes sense because any direct communication with the hypervisor is meant to manage it or the VMs it runs.
+
+From there, we can enter the console session for `hyps1101`, and start installing Proxmox using the parameters that were mentioned above : 
+
+<p align="center">
+<img width="1161" height="633" alt="20251022_11h02m30s_grim" src="https://github.com/user-attachments/assets/79f3fe25-33ef-4773-b179-c8fa337fdc00" />
+</p>
+
+Once installed, Proxmox will expose a web page on its network interface (which is on the `stuMgm` LAN) on **port 8006** by default. This means that from the jump server, we can access the web interface with the URL `https://172.31.80.11:8006`
+
+> Of course we remember that so far, the only available entry point to the management network is through the jump server. To remove this extra step, we will later set up a VPN tunnel to access the `stuMgm` subnet from our own devices.
+
 </details>
