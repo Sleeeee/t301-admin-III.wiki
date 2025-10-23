@@ -74,16 +74,17 @@ We will first configure the pfSense firewall. To prepare for that, we first need
 <img width="471" height="76" alt="20251021_10h35m08s_grim" src="https://github.com/user-attachments/assets/77a9ba7c-f756-4e0a-99e5-a1cb6ec5a9f2" />
 </p>
 <p align="center">
-Figure 01-05 : 
+Figure 01-05 : pfSense login interface
 </p>
 
 Below is the IP addressing we will be using to configure the firewall : 
 - Gateway / DNS server : 172.31.90.254
 - WAN (`stuWan`) : 172.31.90.11 - bc:24:11:02:96:8a
 - LAN (`stuMgm`) : 172.31.80.211 - bc:24:11:46:a3:86
-- OPT2 (`stuVmNet`) : 10.11.0.254 - bc:24:11:98:19:c3
+- OPT1 (`stuVmNet`) : No IP - bc:24:11:98:19:c3
+- OPT2 (`stuVmNet` VLAN 110) : 10.11.0.254
 
-The WAN interface will be obviously used to reach the outside. The LAN interface resides in our management subnet, and the OPT2 interface will act as a default gateway for the VMs we will be virtualizing inside Proxmox, therefore it is placed in the `stuVmNet` network.
+The WAN interface will be obviously used to reach the outside. The LAN interface resides in our management subnet, and the OPT1 interface will act as a default gateway for the VMs we will be virtualizing inside Proxmox, therefore it is placed in the `stuVmNet` network.
 
 > In order to install pfSense, we can click on the console tab and follow the installation process. Throughout the whole process, **any DHCP-related configuration option is to be disabled** ! IPv6 is none of our concern either. When prompted to revert to HTTP, decline.
 
@@ -93,6 +94,25 @@ Once the install is complete, and the interfaces are properly configured, the fi
 
 ### Configuration
 
+The first thing we can do is to create a VLAN with ID 110, and assign it to our OPT1 (`stuVmNet`) interface, from the `Interfaces > Assignments > VLANs` menu. We now have 4 interfaces, but they still have very ambiguous names. To make our lives easier, we will rename `LAN` to `MGM` because it is on the management subnet, and `OPT1` to `VmNets`, because it will be reached by the VMs inside our hypervisor : 
+
+<p align="center">
+<img width="965" height="198" alt="20251023_10h03m21s_grim" src="https://github.com/user-attachments/assets/426ae553-b5cf-41e5-a8ed-2990ab1d91d2" />
+</p>
+<p align="center">
+Figure 01-06 : State of the renamed firewall interfaces
+</p>
+
+Now that all our interfaces are created and sorted out, we can jump to the OPT2 configuration mode (found in `Interfaces`) and assign the right addressing to the interface as can be found above.
+
+For now, we will simply allow all traffic through the OPT2 interface by creating a firewall rule (found in `Firewall > Rules`) : 
+
+<p align="center">
+<img width="1145" height="108" alt="20251023_10h09m12s_grim" src="https://github.com/user-attachments/assets/51784f40-9de3-431d-a7be-84b18e3f5141" />
+</p>
+<p align="center">
+Figure 01-07 : All traffic is permitted by the firewall rule
+</p>
 </details>
 
 ## Proxmox
