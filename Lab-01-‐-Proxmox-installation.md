@@ -10,11 +10,17 @@ The infrastructure we will start off from is already virtualized inside Proxmox,
 <p align="center">
 <img width="991" height="771" alt="lab00" src="https://github.com/user-attachments/assets/48fc8245-b6d9-4f15-9b26-0b2a4840d114" />
 </p>
+<p align="center">
+Figure 01-01 : State of the infrastructure before the lab
+</p>
 
 By the end of this lab, we will have installed and configured pfSense on the firewall node `fwns1101`, installed and configure the first hypervisor `hyps1101` and started a VM inside it : 
 
 <p align="center">
 <img width="991" height="771" alt="lab01" src="https://github.com/user-attachments/assets/499ebc18-e2a7-4017-8fab-d355753b617f" />
+</p>
+<p align="center">
+Figure 01-02 : State of the infrastructure after the lab
 </p>
 </details>
 
@@ -33,6 +39,9 @@ We can use our dedicated `stu11` user with the default password `Test1234!` on p
 <p align="center">
 <img width="860" height="310" alt="20251021_10h16m42s_grim" src="https://github.com/user-attachments/assets/a2600c86-878d-462f-b71e-59b12deb3767" />
 </p>
+<p align="center">
+Figure 01-03 : Remmina profile configuration
+</p>
 
 We can now use that gateway to the `stuMgm` LAN. We can then update our password to something more secure and private.
 
@@ -46,11 +55,16 @@ From the jump server, we can reach the hypervisor's management web page at `http
 <details>
 <summary>Click to open</summary>
 
-From `hyp-01`'s interface, we can see that the machines have already been created for us : 
+From `hyp-01`'s web interface, we can see that the machines have already been created for us on `hyp-03` : 
 
 <p align="center">
 <img width="237" height="88" alt="20251021_10h36m23s_grim" src="https://github.com/user-attachments/assets/2de3f07f-7d42-4eab-89ac-b54d6fca6a6d" />
 </p>
+<p align="center">
+Figure 01-04 : Overview of the machines created on hyp-03
+</p>
+
+> Note that the web interface is named `hyp-01`, but the actual hypervisor our virtual machines reside in is `hyp-03`.
 
 ### Installation
 
@@ -58,6 +72,9 @@ We will first configure the pfSense firewall. To prepare for that, we first need
 
 <p align="center">
 <img width="471" height="76" alt="20251021_10h35m08s_grim" src="https://github.com/user-attachments/assets/77a9ba7c-f756-4e0a-99e5-a1cb6ec5a9f2" />
+</p>
+<p align="center">
+Figure 01-05 : 
 </p>
 
 Below is the IP addressing we will be using to configure the firewall : 
@@ -85,15 +102,21 @@ Once the install is complete, and the interfaces are properly configured, the fi
 
 ### Installation
 
-Now that our firewall is ready, we can install the Proxmox Virtual Environment to our first hypervisor machine `hyps1101`. This will create a further layer of virtualization in which we will be able to run Virtual Machines. We can take note of the hardware addresses to make the interface configuration easier : 
+Now that our firewall is ready, we can install the Proxmox Virtual Environment to our first hypervisor machine `hyps1101`. Since that machine is already virtualized by `hyp-03`, this will add another layer of virtualization in which we will be able to run Virtual Machines ourselves. We can take note of the hardware addresses to make the interface configuration easier : 
 
 <p align="center">
 <img width="508" height="100" alt="20251022_10h39m59s_grim" src="https://github.com/user-attachments/assets/2ac57fc5-f806-46bf-92e0-bf1553e91d60" />
+</p>
+<p align="center">
+Figure 01-06 : 
 </p>
 
 We can also pinpoint the drive that will be used for the installation : 
 <p align="center">
 <img width="495" height="21" alt="20251022_11h06m52s_grim" src="https://github.com/user-attachments/assets/50ec3656-4f95-4c1b-bc70-a37dceb55df2" />
+</p>
+<p align="center">
+Figure 01-07 : 
 </p>
 
 The addressing we will be using is as written below : 
@@ -107,6 +130,9 @@ From there, we can enter the console session for `hyps1101`, and start installin
 
 <p align="center">
 <img width="1161" height="633" alt="20251022_11h02m30s_grim" src="https://github.com/user-attachments/assets/79f3fe25-33ef-4773-b179-c8fa337fdc00" />
+</p>
+<p align="center">
+Figure 01-08 : 
 </p>
 
 Once the type 1 hypervisor environment is installed, it should logically be able to reach `fwns1101`'s management IP. We can thus access `hyp1101`'s shell and assert its connectivity with the firewall : 
