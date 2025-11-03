@@ -86,6 +86,9 @@ Figure 02-03 : Bridge configuration for hyps1101
 <p align="center">
 Figure 02-04 : Bridge configuration for hyps1102
 </p>
+<p align="center">
+img width="1111" height="891" alt="admin3_2" src="https://github.com/user-attachments/assets/060e375e-33a4-441c-860a-86937da17b35" />
+</p>
 </details>
 
 ## Cluster
