@@ -17,6 +17,7 @@ By the end of the lab, we will have placed both our hypervisors inside a cluster
 
 </p>
 <p align="center">
+<img width="1111" height="891" alt="admin3_2" src="https://github.com/user-attachments/assets/29f73507-f4b1-4d51-a219-cfe575134e87" />
 Figure 02-02 : State of the infrastructure after the lab
 </p>
 </details>
@@ -85,10 +86,7 @@ Figure 02-03 : Bridge configuration for hyps1101
 </p>
 <p align="center">
 Figure 02-04 : Bridge configuration for hyps1102
-</p>
-<p align="center">
-img width="1111" height="891" alt="admin3_2" src="https://github.com/user-attachments/assets/060e375e-33a4-441c-860a-86937da17b35" />
-</p>
+
 </details>
 
 ## Cluster
