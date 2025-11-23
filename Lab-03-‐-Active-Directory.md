@@ -70,6 +70,10 @@ Using the Active Directory Users and Computers (ADUC) utility, we created three 
 
 A personal account was created inside the users11 organisational units.
 
+<p align="center">
+<img width="742" height="71" alt="image" src="https://github.com/user-attachments/assets/596317a6-c827-4b8f-b6ef-0a60ff5bbb0a" />
+</p>
+
 A students group was created in the groups OU, and the new user was added to this group.
 
 
@@ -82,7 +86,25 @@ For the client workstation, we configured the AD server as its DNS server. After
 ## Domain Policy Management 
 <details>
 <summary>Click to open</summary>
+A domain-wide Network Time Protocol (NTP) configuration has been applied via Group Policy objects to ensure consistent time synchronisation across all computers in the domain. The NTP client settings specify a designated NTP server (10.11.0.50).
 
+<p align="center">
+<img width="800" height="744" alt="image" src="https://github.com/user-attachments/assets/c1f129af-1221-4991-9788-6f3b47a40162" />
+<img width="1499" height="941" alt="image" src="https://github.com/user-attachments/assets/f7514579-eb12-4b4f-9b24-58c684df9f32" />
+</p>
+
+A password complexity policy has been configured and applied to all users in the domain. This policy requires passwords to have a minimum length (8 characters), enforces password history (24 previous passwords stored), applies complexity requirements (including letters, numbers, and symbols), and sets a maximum validity period for passwords. These measures help improve domain security by reducing the risk of weak or easily guessed passwords.
+
+<p align="center">
+<img width="926" height="670" alt="image" src="https://github.com/user-attachments/assets/0b1081aa-6eaa-4ff9-a620-7cdbbc6a98f2" />
+</p>
+
+Remote Desktop (RDP) access was permitted for all members of the "students" group using group policies. The relevant policy was enabled, allowing users in GROUP11\students to connect via Remote Desktop Services to domain computers. This configuration is managed from the Group Policy Management Editor, where group membership and access rights are clearly defined.
+
+<p align="center">
+<img width="925" height="634" alt="image" src="https://github.com/user-attachments/assets/c55d0a51-ee93-4982-89fe-b132a005f079" />
+<img width="1497" height="940" alt="image" src="https://github.com/user-attachments/assets/8a83576c-9f8d-451b-95cb-de2cbf01ef73" />
+</p>
 
 </details>
 
