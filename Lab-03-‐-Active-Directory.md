@@ -59,7 +59,7 @@ After the mandatory reboot, the installation was validated using dcdiag and dcdi
 
 </details>
 
-## Active Directory Objects Management
+## Managing AD with the ADUC Console
 <details>
 <summary>Click to open</summary>
 
