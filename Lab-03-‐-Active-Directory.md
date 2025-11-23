@@ -62,7 +62,18 @@ After the mandatory reboot, the installation was validated using dcdiag and dcdi
 ## Managing AD with the ADUC Console
 <details>
 <summary>Click to open</summary>
+Using the Active Directory Users and Computers (ADUC) utility, we created three organisational units (OUs) (computers11, groups, and users11).
 
+<p align="center">
+<img width="232" height="586" alt="image" src="https://github.com/user-attachments/assets/d102bbc9-d0aa-4b28-87a5-6abe79b54070" />
+</p>
+
+A personal account was created inside the users11 organisational units.
+
+A students group was created in the groups OU, and the new user was added to this group.
+
+
+For the client workstation, we configured the AD server as its DNS server. Afterwards, we joined the client machine to the domain we had just created. Its computer account appeared in ADUC, and we moved it to the computers OU to keep things organized. Finally, we successfully logged into the client machine with the new user account, confirming that domain authentication worked as expected.
 
 </details>
 
