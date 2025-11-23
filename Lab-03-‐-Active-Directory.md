@@ -53,8 +53,8 @@ The server was promoted to a domain controller for a new domain in the group11.l
 After the mandatory reboot, the installation was validated using dcdiag and dcdiag /test:DNS in Command Prompt.
 
 <p align="center" float="left">
-<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/38162f3d-3636-4306-8c8d-0da54714bf03" />
-<img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/9037abce-165b-4ce6-960b-0b32357a7449" />
+<img width="500"  alt="image" src="https://github.com/user-attachments/assets/38162f3d-3636-4306-8c8d-0da54714bf03" />
+<img width="500"  alt="image" src="https://github.com/user-attachments/assets/9037abce-165b-4ce6-960b-0b32357a7449" />
 </p>
 
 </details>
