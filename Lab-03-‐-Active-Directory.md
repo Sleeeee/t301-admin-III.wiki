@@ -57,4 +57,21 @@ After the mandatory reboot, the installation was validated using dcdiag and dcdi
 <img width="600" height="350" alt="image" src="https://github.com/user-attachments/assets/9037abce-165b-4ce6-960b-0b32357a7449" />
 </p>
 
+</details>
+
+## Active Directory Objects Management
+<details>
+<summary>Click to open</summary>
+
+
+</details>
+
+</details>
+
+## Domain Policy Management 
+<details>
+<summary>Click to open</summary>
+
+
+</details>
 
