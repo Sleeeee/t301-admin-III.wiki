@@ -47,4 +47,11 @@ chmod +x /usr/bin/composer
 su - librenms
 ./scripts/composer_wrapper.php install --no-dev exit
 ```
+
+After that, we can set the timezone corresponding to our actual location (Belgium). We will modify files `/etc/php/8.3/fpm/php.ini` and `/etc/php/8.3/cli/php.ini` to contain `Europe/Brussels`, and execute the following command to set the system timezone : 
+
+```
+timedatectl set-timezone Europe/Brussels
+```
+
 </details>
