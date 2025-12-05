@@ -168,7 +168,7 @@ systemctl restart php8.3-fpm
 <details>
 <summary>Click to open</summary>
 
-The only thing that is left is to install `snmpd`, the SNMP daemon, on both hypervisors for them to be able to be polled by our LibreNMS server : 
+The only thing that is left is to install `snmpd`, the SNMP daemon, on both hypervisors for them to be able to be polled by our LibreNMS server. We will copy to our clients (the hypervisors) at `/etc/snmp/snmpd.conf`, the configuration found in our LibreNMS server at `/opt/librenms/snmpd.conf.example`. We will also make sure to change `RANDOMSTRINGGOESHERE` to some value that we will keep secret. Once this is done, we can fetch the `distro` script from LibreNMS and restart the SNMP service : 
 
 ```
 curl -o /usr/bin/distro https://raw.githubusercontent.com/librenms/librenms-agent/master/snmp/distro
