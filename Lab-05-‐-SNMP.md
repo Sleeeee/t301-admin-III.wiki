@@ -56,7 +56,7 @@ su - librenms
 
 </details>
 
-## Configuration
+## System Configuration
 
 <details>
 <summary>Click to open</summary>
@@ -160,5 +160,37 @@ rm /etc/nginx/sites-enabled/default /etc/nginx/sites-available/default
 systemctl restart nginx
 systemctl restart php8.3-fpm
 ```
+
+</details>
+
+## Hypervisor Configuration
+
+<details>
+<summary>Click to open</summary>
+
+The only thing that is left is to install `snmpd`, the SNMP daemon, on both hypervisors for them to be able to be polled by our LibreNMS server : 
+
+```
+curl -o /usr/bin/distro https://raw.githubusercontent.com/librenms/librenms-agent/master/snmp/distro
+chmod +x /usr/bin/distro
+systemctl enable snmpd
+systemctl restart snmpd
+```
+
+</details>
+
+## LibreNMS Configuration
+
+<details>
+<summary>Click to open</summary>
+We can finally access the LibreNMS webpage on our server, which can be accessed on port 80 of the Debian machine.
+
+![screenshot-2025-12-04_12-04-27](https://github.com/user-attachments/assets/2b716939-2525-4ada-84d4-045ce77f4cfd)
+
+![screenshot-2025-12-04_12-06-39](https://github.com/user-attachments/assets/afb8c266-4c4c-4fa9-8053-9219890bfaf0)
+
+Once everything is validated, we can register both our hypervisors as devices on LibreNMS. If everything is properly configured, after some time, we see that their status is correctly being monitored : 
+
+![screenshot-2025-12-04_12-30-51](https://github.com/user-attachments/assets/15001935-ba72-4e93-bacb-2defb03e9f73)
 
 </details>
