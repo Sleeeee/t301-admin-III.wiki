@@ -81,9 +81,19 @@ We will turn off the DC that holds the Domain Naming Master role and observe its
 
 ### Role
 
+The Primary Domain Controller (PDC) Emulator is responsible for many tasks within a domain : 
+- Time synchronization
+- Password changes (will mirror changes to other Domain Controllers)
+- Account lockout processing
+- Preferred DC for certain high-privilege tasks
 
+The PDC Emulator's authority extends to its domain. The PDC Emulator at the root of the forest is the time source for the whole forest, and is thus expected to fetch the time from an external source.
+
+When the PDC Emulator cannot be reached, it will most importantly be impossible to reflect password changes to the whole domain. If the PDC Emulator is offline for too long, the clock skew may become too large to even perform Kerberos authentication (5 minutes default).
 
 ### Scenario
+
+We will turn off the DC that holds the PDC Emulator role and observe its impact on the forest.
 
 </details>
 
