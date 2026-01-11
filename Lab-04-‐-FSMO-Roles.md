@@ -31,6 +31,8 @@ OperationMasterRoles
 {}
 ```
 
+After each individual scenario, we will move all roles back to `DC-01` and start the next scenario from this exact configuration.
+
 </details>
 
 ## Transfer any FSMO role between Domain Controllers
