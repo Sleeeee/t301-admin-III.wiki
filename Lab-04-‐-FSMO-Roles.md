@@ -9,11 +9,28 @@ Date : 23/11/25
 
 This fourth lab will be dedicated to managing FSMO roles in our AD domain. FSMO stands for Flexible Single Masters Operation, and aims to resolve conflicts unsolvable by a Multi-Master approach (every DC can write anything to the directory, conflicts are solved in a "last writer wins" approach). When those conflicts become too complex, it is necessary to use a Single Master approach, and FSMO roles are the solution implemented by Windows to decide which DC holds the truth.
 
-Before we start, we will need to deploy a second Domain Controller machine, which will be necessary to swap our FSMO roles over from one DC to the other. We will simply follow the procedure as described in [Lab 03](https://github.com/Sleeeee/t301-admin-III/wiki/Lab-03-%E2%80%90-Active-Directory). Following the wizard leads us to a working install.
+Before we start, we will need to deploy a second Domain Controller machine, which will be necessary to swap our FSMO roles over from one DC to the other. Its FQDN will be `DC-02.group11.lab.`. We will simply follow the procedure as described in [Lab 03](https://github.com/Sleeeee/t301-admin-III/wiki/Lab-03-%E2%80%90-Active-Directory). Following the wizard leads us to a working install.
 
-We also need to create a second domain, which we call `stu11.lab`. We will once again follow the procedure from Lab 03 with the corresponding information.
+We also need to create a second domain, which we call `child.group11.lab`. We will once again follow the procedure from Lab 03 with the corresponding information.
 
 For more information about the FSMO roles, the [official Microsoft documentation](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fsmo-roles) can come in handy.
+
+Before starting the lab, `DC-01` holds all five FSMO roles, as depicted by this output : 
+
+```
+> Get-ADDomainController -Identity DC-01 | Select-Object OperationMasterRoles
+
+OperationMasterRoles
+--------------------
+{SchemaMaster, DomainNamingMaster, PDCEmulator, RIDMaster...}
+
+> Get-ADDomainController -Identity DC-02 | Select-Object OperationMasterRoles
+
+OperationMasterRoles
+--------------------
+{}
+```
+
 </details>
 
 ## Transfer any FSMO role between Domain Controllers
@@ -56,7 +73,42 @@ The absence of a Schema Master in the forest would not break the global function
 
 ### Scenario
 
-We will turn off the DC that holds the Schema Master role and observe its impact on the forest.
+We will turn off the DC that holds the Schema Master role and observe its impact on the forest. Let's first move the Schema Master Role from `DC-01` to `DC-02` : 
+
+```
+> Move-ADDirectoryServerOperationMasterRole -Identity DC-02 -OperationMasterRole SchemaMaster
+
+Move Operation Master Role
+Do you want to move role 'SchemaMaster' to server 'DC-02.group11.lab' ?
+[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"): y
+```
+
+We can also verify that the command was successful : 
+
+```
+> Get-ADDomainController -Identity DC-01 | Select-Object OperationMasterRoles
+
+OperationMasterRoles
+--------------------
+{DomainNamingMaster, PDCEmulator, RIDMaster, InfrastructureMaster}
+
+
+> Get-ADDomainController -Identity DC-02 | Select-Object OperationMasterRoles
+
+OperationMasterRoles
+--------------------
+{SchemaMaster}
+```
+
+Now let's power off `DC-02`. From `ADSI Edit` on `DC-01`, we will try to modify a schema attribute. In the `ADSI Edit` tool, start by right-clicking the `ADSI Edit` top-level node, and select `Connect to`. Change the Well-known Naming Context to `Schema` and confirm : 
+
+<img width="379" height="387" alt="20260111_20h22m38s_grim" src="https://github.com/user-attachments/assets/1ef89ff2-dc0d-42ab-b242-caa0dfe2aa7a" />
+
+Double click on the new `Schema` node, and then on the `CN=Schema` node. Then we will right click on any existing item, and choose `Properties`. Edit any attribute and click `Apply`. Here is the error we receive : 
+
+<img width="837" height="470" alt="20260111_20h39m59s_grim" src="https://github.com/user-attachments/assets/b56af173-4f85-4f16-b29d-aa957152dc83" />
+
+As expected, due to the absence of a Schema Master, our directory is now unable to process any schema modifications. If we wish these actions to be successful, we will have to power `DC-02` on again.
 
 </details>
 
