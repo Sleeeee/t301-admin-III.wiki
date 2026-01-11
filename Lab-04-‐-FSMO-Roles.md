@@ -16,9 +16,30 @@ We also need to create a second domain, which we call `stu11.lab`. We will once 
 For more information about the FSMO roles, the [official Microsoft documentation](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fsmo-roles) can come in handy.
 </details>
 
-## Switch any FSMO role between Domain Controllers
+## Transfer any FSMO role between Domain Controllers
 <details>
 <summary>Click to open</summary>
+
+In order to transfer an FSMO role to another Domain Controller, we need to log into any DC that has sufficient permissions regarding the FSMO role scope (for example, you will need to be a member of Schema Admins to transfer the Schema Master role).
+
+Start a PowerShell session and enter this command :
+
+```
+Move-ADDirectoryServerOperationMasterRole -Identity <NewRoleHolder> -OperationMasterRole <RoleName,[RoleName,...]>
+```
+
+> If the command throws an error, it may be possible to bypass it with the `-Force` flag.
+
+Once prompted to confirm, enter `[Y]`
+
+To ensure the FSMO role has successfully been transferred, we can run this command to display the roles held by that specific DC : 
+
+```
+Get-ADDomainController -Identity <TargetDC> | Select-Object OperationMasterRoles
+```
+
+If the output contains the FSMO role we are looking for, this means the operation was successful !
+
 </details>
 
 ## Schema Master
