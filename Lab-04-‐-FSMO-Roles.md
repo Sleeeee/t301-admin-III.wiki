@@ -308,6 +308,29 @@ With no active Infrastructure Master in a domain, cross-references will not be m
 
 ### Scenario
 
-We will turn off the DC that holds the Infrastructure Master role and observe its impact on the forest.
+We will turn off the DC that holds the Infrastructure Master role and observe its impact on the forest. Let's first move the Infrastructure Master Role from `DC-01` to `DC-02` and ensure the role has successfully been transferred as stated in the procedure : 
+
+```
+> Move-ADDirectoryServerOperationMasterRole -Identity DC-02 -OperationMasterRole InfrastructureMaster
+
+Move Operation Master Role
+Do you want to move role 'InfrastructureMaster' to server 'DC-02.group11.lab' ?
+[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"): y
+
+> Get-ADDomainController -Identity DC-01 | Select-Object OperationMasterRoles
+
+OperationMasterRoles
+--------------------
+{SchemaMaster, DomainNamingMaster, PDCEmulator, RIDMaster}
+
+
+> Get-ADDomainController -Identity DC-02 | Select-Object OperationMasterRoles
+
+OperationMasterRoles
+--------------------
+{InfrastructureMaster}
+```
+
+Let's power off `DC-02`. To verify if cross-domain integrity is indeed unmanaged, we will add a user from the domain `child.group11.lab` to a group in `group11.lab`.
 
 </details>
