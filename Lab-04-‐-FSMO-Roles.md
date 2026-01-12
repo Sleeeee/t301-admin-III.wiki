@@ -128,7 +128,7 @@ Without the Domain Naming Master, it is therefore impossible to add/remove domai
 
 ### Scenario
 
-We will turn off the DC that holds the Domain Naming Master role and observe its impact on the forest. Let's first move the Domain Naming Master Role from `DC-01` to `DC-02` : 
+We will turn off the DC that holds the Domain Naming Master role and observe its impact on the forest. Let's first move the Domain Naming Master Role from `DC-01` to `DC-02` and ensure the role has successfully been transferred as stated in the procedure : 
 
 ```
 > Move-ADDirectoryServerOperationMasterRole -Identity DC-02 -OperationMasterRole DomainNamingMaster
@@ -177,7 +177,68 @@ A domain with no RID Master will eventually be unable to create new objects beca
 
 ### Scenario
 
-We will turn off the DC that holds the Domain Naming Master role and observe its impact on the forest.
+We will turn off the DC that holds the Domain Naming Master role and observe its impact on the forest. Let's first move the RID Master Role from `DC-01` to `DC-02` and ensure the role has successfully been transferred as stated in the procedure : 
+
+```
+> Move-ADDirectoryServerOperationMasterRole -Identity DC-02 -OperationMasterRole RIDMaster
+
+Move Operation Master Role
+Do you want to move role 'RIDMaster' to server 'DC-02.group11.lab' ?
+[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"): y
+
+> Get-ADDomainController -Identity DC-01 | Select-Object OperationMasterRoles
+
+OperationMasterRoles
+--------------------
+{SchemaMaster, DomainNamingMaster, PDCEmulator, InfrastructureMaster}
+
+> Get-ADDomainController -Identity DC-02 | Select-Object OperationMasterRoles
+
+OperationMasterRoles
+--------------------
+{RIDMaster}
+
+PS C:\Users\Administrator>
+
+```
+
+Let's power off `DC-02`. We will try and exhaust our RID pool using the `Active Directory Users and Computers` tool. In the main area, right click, then `New > User`. Enter arbitrary data, and follow the wizard until a user is created : 
+
+<img width="436" height="375" alt="20260112_08h32m20s_grim" src="https://github.com/user-attachments/assets/5fbdaf60-7a13-48bc-bc1a-b5293a82124d" />
+
+Repeat the process around 10 times. We fail to receive any error for now. It looks like the pool may be bigger than we anticipated. Reading documentation, we can see that a standard RID batch size granted to a DC is 500. Let's automate this process as it will be way faster than doing this manually. We will write these instructions into a file called `exhaustion.ps1` : 
+
+```
+for ($i=1; $i -le 1000; $i++) {
+    Try {
+        $name = "rid-test-$i"
+        New-ADUser -Name $name -OtherAttributes @{'title'="junk"} -ErrorAction Stop
+        Write-Host "Created $name" -ForegroundColor Green
+    }
+    Catch {
+        Write-Host "FAILED at user $i" -ForegroundColor Red
+        Write-Host $_.Exception.Message -ForegroundColor Yellow
+        Break
+    }
+}
+```
+
+> Please note that the original script was generated with Gemini, which we manually modified to fit our use case.
+
+When executing it, we notice that it will not be able to create all 1000 users it was asked for, which means we successfully exhausted the pool, and cannot contact the RID Master for more RIDs !
+
+```
+> .\exhaustion.ps1
+Created user 1
+Created user 2
+Created user 3
+...
+Created user 475
+Created user 476
+Created user 477
+FAILED at user 478
+The directory service has exhausted the pool of relative identifiers
+```
 
 </details>
 
