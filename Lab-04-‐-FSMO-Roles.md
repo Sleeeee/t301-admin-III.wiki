@@ -240,6 +240,8 @@ FAILED at user 478
 The directory service has exhausted the pool of relative identifiers
 ```
 
+> It is easy enough to clean up the users from the `Active Directory Users and Computers` GUI tool once the test was done. We can also retry manual user creation and assert that it also fails.
+
 </details>
 
 ## PDC Emulator
