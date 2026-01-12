@@ -262,7 +262,37 @@ When the PDC Emulator cannot be reached, it will most importantly be impossible 
 
 ### Scenario
 
-We will turn off the DC that holds the PDC Emulator role and observe its impact on the domain.
+We will turn off the DC that holds the PDC Emulator role and observe its impact on the domain. Let's first move the PDC Emulator Role from `DC-01` to `DC-02` and ensure the role has successfully been transferred as stated in the procedure : 
+
+```
+> Move-ADDirectoryServerOperationMasterRole -Identity DC-02 -OperationMasterRole PDCEmulator
+
+Move Operation Master Role
+Do you want to move role 'PDCEmulator' to server 'DC-02.group11.lab' ?
+[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"): y
+
+> Get-ADDomainController -Identity DC-01 | Select-Object OperationMasterRoles
+
+OperationMasterRoles
+--------------------
+{SchemaMaster, DomainNamingMaster, RIDMaster, InfrastructureMaster}
+
+> Get-ADDomainController -Identity DC-02 | Select-Object OperationMasterRoles
+
+OperationMasterRoles
+--------------------
+{PDCEmulator}
+```
+
+Let's power off `DC-02`. Again using the `Active Directory Users and Computers` tool, we will select a previously created user, right click and `Reset Password`. Enter any different password and confirm : 
+
+<img width="315" height="148" alt="20260112_09h33m24s_grim" src="https://github.com/user-attachments/assets/eaccf48d-74ac-4636-894b-c3764545f835" />
+
+Let's check if the password has been correctly propagated (we expect the new password to fail, since there is no active PDC Emulator). We will try to login from a client machine `CL-01.group11.lab` : 
+
+<img width="897" height="368" alt="20260112_09h46m16s_grim" src="https://github.com/user-attachments/assets/d3472cd2-78fd-4328-a028-be0d9232ef54" />
+
+Fortunately for the client, and unfortunately for us, the new password that we expected to fail, actually worked. This means we were not able to prove that the PDC Emulator is needed here. This happened because when the client reached for an active Domain Controller, it was only able to reach `DC-01`, which, even though it is not the PDC Emulator, already had the new password locally registered. If we had a third Domain Controller, we could have demonstrated this, but with the current small infrastructure, this is almost guaranteed to always work.
 
 </details>
 
