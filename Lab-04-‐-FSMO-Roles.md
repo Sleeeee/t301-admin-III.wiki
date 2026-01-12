@@ -128,7 +128,36 @@ Without the Domain Naming Master, it is therefore impossible to add/remove domai
 
 ### Scenario
 
-We will turn off the DC that holds the Domain Naming Master role and observe its impact on the forest.
+We will turn off the DC that holds the Domain Naming Master role and observe its impact on the forest. Let's first move the Domain Naming Master Role from `DC-01` to `DC-02` : 
+
+```
+> Move-ADDirectoryServerOperationMasterRole -Identity DC-02 -OperationMasterRole DomainNamingMaster
+
+Move Operation Master Role
+Do you want to move role 'DomainNamingMaster' to server 'DC-02.group11.lab' ?
+[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"): y
+
+> Get-ADDomainController -Identity DC-01 | Select-Object OperationMasterRoles
+
+OperationMasterRoles
+--------------------
+{SchemaMaster, PDCEmulator, RIDMaster, InfrastructureMaster}
+
+
+> Get-ADDomainController -Identity DC-02 | Select-Object OperationMasterRoles
+
+OperationMasterRoles
+--------------------
+{DomainNamingMaster}
+```
+
+> The original instructions tell us to "add a new domain" via the `Domains and Trusts` tool, but there is no such action as adding a new domain, this has to be done by promoting a Domain Controller to that domain. We will thus use our own method to ensure the Domain Naming Master is off.
+
+Let's power off `DC-02`. To ensure the Domain Naming Master is indeed unreachable, we will open the `Active Directory Domains and Trusts` tool, right click on the top-level `Active Directory Domains and Trusts` node, then click on `Operations Master`. The action will hang for a while, then give a similar output : 
+
+<img width="378" height="276" alt="20260112_05h42m42s_grim" src="https://github.com/user-attachments/assets/e0ec628f-f9aa-48e4-a0b3-04e4d407c65a" />
+
+As we can see, the Domain Naming master cannot be reached, which means any creation/deletion of domains will inevitably fail.
 
 </details>
 
