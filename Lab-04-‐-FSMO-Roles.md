@@ -331,6 +331,20 @@ OperationMasterRoles
 {InfrastructureMaster}
 ```
 
-Let's power off `DC-02`. To verify if cross-domain integrity is indeed unmanaged, we will add a user from the domain `child.group11.lab` to a group in `group11.lab`.
+Let's power off `DC-02`. To verify if cross-domain integrity is indeed unmanaged, we will add an existing user `patrick` from the domain `laurent.group11.lab` to a group in `group11.lab`. 
+
+> Yes, our subdomain is named `laurent`, this is unconventional yet very efficient. If the domain does not exist, it will be necessary to promote a new Domain Controller within this domain.
+
+As seen below, our group `temp` has two users, `tiago`, which is in `group11.lab`, and `patrick`, from the child domain `laurent.group11.lab` : 
+
+<img width="397" height="453" alt="20260112_13h01m43s_grim" src="https://github.com/user-attachments/assets/b52ac4a5-4159-4248-a3b0-b99b6b81a16e" />
+
+We will rename `tiago` to `tiago_temp` to ensure same-domain references are still maintained. After renaming the user, the group successfully changed the name : 
+
+<img width="399" height="454" alt="20260112_13h04m00s_grim" src="https://github.com/user-attachments/assets/f8871952-af89-448d-8466-5857ee25d291" />
+
+Let's now rename `patrick` to `patrick_temp` from the Domain Controller in the child domain. When we come back to the group members overview, we notice that the name has been modified, unlike we expected. This happened because `DC-01` is a Global Catalog, which means it holds a copy of each object within the forest. Unlucky for us, again : 
+
+<img width="399" height="454" alt="20260112_13h04m00s_grim" src="https://github.com/user-attachments/assets/f11c5f11-12eb-4ba9-b400-dd150b172b40" />
 
 </details>
